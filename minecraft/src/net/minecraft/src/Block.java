@@ -135,27 +135,27 @@ public class Block {
 	public float slipperiness;
 	private String blockName;
 
-	protected Block(int var1, Material var2) {
+	protected Block(int id, Material material) {
 		this.blockConstructorCalled = true;
 		this.enableStats = true;
 		this.stepSound = soundPowderFootstep;
 		this.blockParticleGravity = 1.0F;
 		this.slipperiness = 0.6F;
-		if(blocksList[var1] != null) {
-			throw new IllegalArgumentException("Slot " + var1 + " is already occupied by " + blocksList[var1] + " when adding " + this);
+		if(blocksList[id] != null) {
+			throw new IllegalArgumentException("Slot " + id + " is already occupied by " + blocksList[id] + " when adding " + this);
 		} else {
-			this.blockMaterial = var2;
-			blocksList[var1] = this;
-			this.blockID = var1;
+			this.blockMaterial = material;
+			blocksList[id] = this;
+			this.blockID = id;
 			this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 1.0F, 1.0F);
-			opaqueCubeLookup[var1] = this.isOpaqueCube();
-			lightOpacity[var1] = this.isOpaqueCube() ? 255 : 0;
-			canBlockGrass[var1] = !var2.getCanBlockGrass();
-			isBlockContainer[var1] = false;
+			opaqueCubeLookup[id] = this.isOpaqueCube();
+			lightOpacity[id] = this.isOpaqueCube() ? 255 : 0;
+			canBlockGrass[id] = !material.getCanBlockGrass();
+			isBlockContainer[id] = false;
 		}
 	}
 
-	protected Block disableNeighborNotifyOnMetadataChange() {
+	public Block disableNeighborNotifyOnMetadataChange() {
 		field_28032_t[this.blockID] = true;
 		return this;
 	}
@@ -163,27 +163,27 @@ public class Block {
 	protected void initializeBlock() {
 	}
 
-	protected Block(int var1, int var2, Material var3) {
-		this(var1, var3);
-		this.blockIndexInTexture = var2;
+	protected Block(int id, int blockIndexInTexture, Material material) {
+		this(id, material);
+		this.blockIndexInTexture = blockIndexInTexture;
 	}
 
-	protected Block setStepSound(StepSound var1) {
+	public Block setStepSound(StepSound var1) {
 		this.stepSound = var1;
 		return this;
 	}
 
-	protected Block setLightOpacity(int var1) {
+	public Block setLightOpacity(int var1) {
 		lightOpacity[this.blockID] = var1;
 		return this;
 	}
 
-	protected Block setLightValue(float var1) {
+	public Block setLightValue(float var1) {
 		lightValue[this.blockID] = (int)(15.0F * var1);
 		return this;
 	}
 
-	protected Block setResistance(float var1) {
+	public Block setResistance(float var1) {
 		this.blockResistance = var1 * 3.0F;
 		return this;
 	}
@@ -196,7 +196,7 @@ public class Block {
 		return 0;
 	}
 
-	protected Block setHardness(float var1) {
+	public Block setHardness(float var1) {
 		this.blockHardness = var1;
 		if(this.blockResistance < var1 * 5.0F) {
 			this.blockResistance = var1 * 5.0F;
@@ -205,7 +205,7 @@ public class Block {
 		return this;
 	}
 
-	protected Block setBlockUnbreakable() {
+	public Block setBlockUnbreakable() {
 		this.setHardness(-1.0F);
 		return this;
 	}
@@ -214,7 +214,7 @@ public class Block {
 		return this.blockHardness;
 	}
 
-	protected Block setTickOnLoad(boolean var1) {
+	public Block setTickOnLoad(boolean var1) {
 		tickOnLoad[this.blockID] = var1;
 		return this;
 	}
@@ -550,7 +550,7 @@ public class Block {
 		return this.enableStats;
 	}
 
-	protected Block disableStats() {
+	public Block disableStats() {
 		this.enableStats = false;
 		return this;
 	}
