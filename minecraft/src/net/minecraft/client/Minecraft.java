@@ -241,9 +241,9 @@ public abstract class Minecraft implements Runnable {
 		this.texturePackList = new TexturePackList(this, this.mcDataDir);
 		this.renderEngine = new RenderEngine(this.texturePackList, this.gameSettings);
 		this.fontRenderer = new FontRenderer(this.gameSettings, "/font/default.png", this.renderEngine);
-		ColorizerWater.func_28182_a(this.renderEngine.func_28149_a("/misc/watercolor.png"));
-		ColorizerGrass.func_28181_a(this.renderEngine.func_28149_a("/misc/grasscolor.png"));
-		ColorizerFoliage.func_28152_a(this.renderEngine.func_28149_a("/misc/foliagecolor.png"));
+		ColorizerWater.func_28182_a(this.renderEngine.getColorizerTexture("/misc/watercolor.png"));
+		ColorizerGrass.func_28181_a(this.renderEngine.getColorizerTexture("/misc/grasscolor.png"));
+		ColorizerFoliage.func_28152_a(this.renderEngine.getColorizerTexture("/misc/foliagecolor.png"));
 		this.entityRenderer = new EntityRenderer(this);
 		RenderManager.instance.itemRenderer = new ItemRenderer(this);
 		this.statFileWriter = new StatFileWriter(this.session, this.mcDataDir);

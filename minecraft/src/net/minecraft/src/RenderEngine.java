@@ -42,7 +42,7 @@ public class RenderEngine {
 		var3.dispose();
 	}
 
-	public int[] func_28149_a(String var1) {
+	public int[] getColorizerTexture(String var1) {
 		TexturePackBase var2 = this.texturePack.selectedTexturePack;
 		int[] var3 = (int[])this.field_28151_c.get(var1);
 		if(var3 != null) {
