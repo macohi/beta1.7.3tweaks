@@ -93,7 +93,7 @@ import net.minecraft.src.Vec3D;
 import net.minecraft.src.World;
 import net.minecraft.src.WorldProvider;
 import net.minecraft.src.WorldRenderer;
-import net.minecraft.src.tweaks.Version;
+import net.minecraft.src.tweaks.TweakVersion;
 
 import org.lwjgl.LWJGLException;
 import org.lwjgl.input.Controllers;
@@ -220,7 +220,7 @@ public abstract class Minecraft implements Runnable {
 			Display.setDisplayMode(new DisplayMode(this.displayWidth, this.displayHeight));
 		}
 
-		Display.setTitle(Version.version);
+		Display.setTitle(TweakVersion.version);
 
 		try {
 			Display.create();

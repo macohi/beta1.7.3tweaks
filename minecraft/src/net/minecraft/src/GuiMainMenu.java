@@ -9,7 +9,7 @@ import java.util.Date;
 import java.util.Random;
 import org.lwjgl.opengl.GL11;
 
-import net.minecraft.src.tweaks.Version;
+import net.minecraft.src.tweaks.TweakVersion;
 
 public class GuiMainMenu extends GuiScreen {
 	private static final Random rand = new Random();
@@ -120,7 +120,7 @@ public class GuiMainMenu extends GuiScreen {
 		GL11.glScalef(var8, var8, var8);
 		this.drawCenteredString(this.fontRenderer, this.splashText, 0, -8, 16776960);
 		GL11.glPopMatrix();
-		this.drawString(this.fontRenderer, Version.version, 2, 2, 5263440);
+		this.drawString(this.fontRenderer, TweakVersion.version, 2, 2, 5263440);
 		String var9 = "Copyright Mojang AB. Do not distribute.";
 		this.drawString(this.fontRenderer, var9, this.width - this.fontRenderer.getStringWidth(var9) - 2, this.height - 10, 16777215);
 		super.drawScreen(var1, var2, var3);

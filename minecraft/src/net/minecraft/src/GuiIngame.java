@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import net.minecraft.client.Minecraft;
-import net.minecraft.src.tweaks.Version;
+import net.minecraft.src.tweaks.TweakVersion;
 
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -172,7 +172,7 @@ public class GuiIngame extends Gui {
 				GL11.glTranslatef(0.0F, 32.0F, 0.0F);
 			}
 
-			var8.drawStringWithShadow(Version.version + " (" + this.mc.debug + ")", 2, 2, 16777215);
+			var8.drawStringWithShadow(TweakVersion.version + " (" + this.mc.debug + ")", 2, 2, 16777215);
 			var8.drawStringWithShadow(this.mc.func_6241_m(), 2, 12, 16777215);
 			var8.drawStringWithShadow(this.mc.func_6262_n(), 2, 22, 16777215);
 			var8.drawStringWithShadow(this.mc.func_6245_o(), 2, 32, 16777215);
@@ -191,7 +191,7 @@ public class GuiIngame extends Gui {
 			this.drawString(var8, "f: " + (MathHelper.floor_double((double)(this.mc.thePlayer.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3), 2, 88, 14737632);
 			GL11.glPopMatrix();
 		} else {
-			var8.drawStringWithShadow(Version.version, 2, 2, 16777215);
+			var8.drawStringWithShadow(TweakVersion.version, 2, 2, 16777215);
 		}
 
 		if(this.recordPlayingUpFor > 0) {
